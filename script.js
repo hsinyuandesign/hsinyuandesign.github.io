@@ -1,6 +1,169 @@
 // if (window.location.pathname.endsWith('.html')) {
 //   window.location.href = window.location.pathname.replace('.html', '');
 // }
+(function initDottedGridBackground() {
+  try {
+    function mountGrid() {
+      if (!document.body) return;
+
+      const isCaseStudy =
+        document.body.classList.contains('case-study') ||
+        /case-stud(y|ies)/i.test(window.location.pathname);
+
+      if (isCaseStudy) return;
+      if (document.getElementById('bg-dot-grid-canvas')) return;
+
+      const GRID_SPACING = 28;
+      const BASE_RADIUS = 1.25;
+      const MAX_RADIUS = 3.0;
+      const HOVER_RADIUS = 160;
+      const PUSH_STRENGTH = 0; 
+      const BASE_COLOR = 'rgba(255, 255, 255, 0.14)';
+      const EXPANDED_COLOR = "#EF8534"; 
+      const CANVAS_Z_INDEX = -1;
+
+      const canvas = document.createElement('canvas');
+      canvas.id = 'bg-dot-grid-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.style.position = 'fixed';
+      canvas.style.inset = '0';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.zIndex = String(CANVAS_Z_INDEX);
+      canvas.style.pointerEvents = 'none';
+
+      document.body.prepend(canvas);
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let dots = [];
+
+      const pointer = {
+        targetX: -9999,
+        targetY: -9999,
+        x: -9999,
+        y: -9999,
+        active: false
+      };
+
+      function buildGrid() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        dots = [];
+        const offsetX = Math.round((width % GRID_SPACING) / 2);
+        const offsetY = Math.round((height % GRID_SPACING) / 2);
+
+        for (let x = offsetX; x <= width; x += GRID_SPACING) {
+          for (let y = offsetY; y <= height; y += GRID_SPACING) {
+            dots.push({ baseX: x, baseY: y });
+          }
+        }
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        if (pointer.active) {
+          pointer.x += (pointer.targetX - pointer.x) * 0.18;
+          pointer.y += (pointer.targetY - pointer.y) * 0.18;
+        }
+
+        for (let i = 0; i < dots.length; i++) {
+          const dot = dots[i];
+          let drawX = dot.baseX;
+          let drawY = dot.baseY;
+          let radius = BASE_RADIUS;
+          let influence = 0;
+
+          if (pointer.active && !prefersReducedMotion) {
+            const dx = dot.baseX - pointer.x;
+            const dy = dot.baseY - pointer.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < HOVER_RADIUS) {
+              const t = 1 - dist / HOVER_RADIUS;
+              influence = t * t * (3 - 2 * t);
+              radius = BASE_RADIUS + (MAX_RADIUS - BASE_RADIUS) * influence;
+
+              if (dist > 0.01 && PUSH_STRENGTH > 0) {
+                drawX += (dx / dist) * PUSH_STRENGTH * influence;
+                drawY += (dy / dist) * PUSH_STRENGTH * influence;
+              }
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+          ctx.fillStyle = BASE_COLOR;
+          ctx.fill();
+
+          if (influence > 0.01) {
+            ctx.beginPath();
+            ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+            ctx.globalAlpha = influence;
+            ctx.fillStyle = EXPANDED_COLOR;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+
+      buildGrid();
+      render();
+
+      if (prefersReducedMotion) return;
+
+      window.addEventListener('resize', buildGrid, { passive: true });
+
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (!pointer.active) {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }
+        pointer.targetX = e.clientX;
+        pointer.targetY = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', function () {
+        pointer.active = false;
+      }, { passive: true });
+
+      function loop() {
+        if (!pointer.active) {
+          pointer.x += (-9999 - pointer.x) * 0.08;
+          pointer.y += (-9999 - pointer.y) * 0.08;
+        }
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountGrid, { once: true });
+    } else {
+      mountGrid();
+    }
+  } catch (err) {
+  }
+})();
+
 document.addEventListener("DOMContentLoaded", () => {
 
   const cursor = document.querySelector(".custom-cursor");
@@ -194,52 +357,42 @@ const observerOptions2 = {
   threshold: 0
 };
 
+const trackedSections = [...document.querySelectorAll('.nav-link[href^="#"]')]
+  .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+  .filter(Boolean);
+
+function titleFor(section) {
+  const label = section.querySelector('.header-with-line p');
+  return label
+    ? label.textContent.replace(/^\s*\d+\s*/, '').trim()
+    : section.id;
+}
+
+function titleFor(section) {
+  if (section.dataset.title) return section.dataset.title;
+  const label = section.querySelector('.header-with-line p');
+  return label
+    ? label.textContent.replace(/^\s*\d+\s*/, '').trim()
+    : section.id;
+}
+
 const observer2 = new IntersectionObserver((entries) => {
-
   entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
 
-    if (entry.isIntersecting) {
+    const index = trackedSections.indexOf(entry.target);
+    if (index === -1) return;
 
-      const id = entry.target.getAttribute("id");
-
-      const sections = [
-        "overview",
-        "problem",
-        "research",
-        "process",
-        "solution",
-        "reflection"
-      ];
-
-      const titles = [
-        "Overview",
-        "Problem",
-        "Research",
-        "Process",
-        "Solution",
-        "Reflection"
-      ];
-
-      const index = sections.indexOf(id);
-
-      if (index !== -1) {
-
-        nowPlaying.textContent = titles[index];
-
-        const angle = -25 + (index * 8);
-        needle.style.transform = `rotate(${angle}deg)`;
-
-      }
-
-    }
-
+    nowPlaying.textContent = titleFor(entry.target);
+    needle.style.transform = `rotate(${-25 + index * 8}deg)`;
   });
-
-}, observerOptions2);
-
-document.querySelectorAll("section[id]").forEach(section => {
-  observer2.observe(section);
+}, {
+  root: null,
+  rootMargin: "-10% 0px -80% 0px",
+  threshold: 0
 });
+
+trackedSections.forEach(section => observer2.observe(section));
 
 window.addEventListener("load", () => {
   const needle = document.querySelector(".needle-img");
@@ -363,3 +516,6 @@ document.querySelector('.record-player').addEventListener('click', () => {
     if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
   }, true);
 })();
+
+
+

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="case-study">
 <div class="custom-cursor"></div>
 
 <header class="navbar">
@@ -26,9 +26,10 @@
 </header>
 
 <div class="whole">
-  <section class="hero-block">
+  <section id="overview" data-title="Overview" class="hero-block">
+    
     <div class=case-content>
-      <h1>Making every $1 feel like <br>a life-changing opportunity.</h1>
+      <h1>Redesigning Khan Academy’s Donation Flow for Transparency</h1>
     <p>Khan Academy relies on donations to keep free, world-class education accessible to millions. As part of Design for 
       America’s IDEA program, I redesigned its web donation flow to replace a cold, transactional checkout with a transparent 
        experience.
@@ -55,8 +56,8 @@
 
   <div class="record-player">
     <div class="vinyl-container">
-      <img src="records/khan/khan_vinyl.png" class="vinyl" alt="vinyl record">
-      <img src="records/needle.png" class="needle-img" alt="needle">
+      <img src="khan/khan_vinyl.png" class="vinyl" alt="vinyl record">
+      <img src="images/needle.png" class="needle-img" alt="needle">
     </div>
     <div class="now-playing">
       <br>
@@ -80,25 +81,6 @@
   </div>
 </aside>
     <div class="content-area">
-
-      <section id="overview">
-        <div class="header-with-line"><p><strong>01 Overview</strong></p></div>
-        <div class="case-content">
-          <h2>Khan Academy runs almost entirely on donations and volunteers. That makes the donation flow one of the most 
-            important screens on the entire site.</h2>
-          <p>However, it wasn't pulling its weight. Why does the current donation flow feel like an afterthought instead of a place people want to give to?</p>
-          <p>
-            Our team redesigned everything in the donation flow from the first step of choosing the donation amount to visualizing real outcomes and 
-            leading with gratitude, rebuilding trust one step at a time.
-          </p>
-          <p>
-            This redesign focuses on first-time and hesitant donors: the group most likely to abandon the flow before giving at all.
-            <br><br>
-            <strong>Note: </strong>Due to time constraints, we weren't able to fully build out every feature, so I independently updated and expanded the final designs shown here.
-          </p>
-        </div>
-      </section>
-
       <section id="problem">
         <div class="header-with-line"><p><strong>02 Problem</strong></p></div>
         <div class="case-content">
@@ -108,11 +90,35 @@
             donor experience was losing Khan Academy out on many small but still overall impactful one-time donations.</p>
           <h2>At its core, donors hesitate because they don't trust or know where the money goes.</h2>
           <p>This distrust is further amplified by the current donation flow. </p>
-          <img src="khan/khan1.png">
+
+          <div class="case-container web">
+            <div class="case-col-image">
+              <img src="khan/before1.png">
+            </div>
+            <div class="case-col-text">
+              <h2>Recurring donations by default?</h2>
+              <p>Asking donors to commit long-term before they've even given once.</p>
+            </div>
+          </div>
+
+          <div class="case-container web">
+            <div class="case-col-image">
+              <img src="khan/beforety.png">
+            </div>
+            <div class="case-col-text">
+              <h2>Thank you, next?</h2>
+              <p>Thank you reads like fine print, not a moment of gratitude.</p>
+            </div>
+          </div>
+
           <p>By treating donations as transactional rather than a moment of connection, the design created friction and doubt. </p>
           <h2>so...</h2>
-          <div class="case-emphasis" style="background-color: #C14E0F;">
-            <h2>How might we reassure one-time or recurring donors that their contributions make a difference?</h2>
+          <div class="callout" style="background-color: #C14E0F;">
+            <div class="callout-label">HOW MIGHT WE...</div>
+            <div class="callout-text"><h2>
+               reassure one-time and recurring donors that their contributions actually <span class="callout-em">make a difference?</span>
+            </h2>
+            </div>
           </div>
         </div>
       </section>
@@ -120,100 +126,137 @@
       <section id="research">
         <div class="header-with-line"><p><strong>03 Research</strong></p></div>
         <div class="case-content">
-          <h2>Trust isn't just a feeling, it's a designed experience.</h2>
+          <h2>Designing trust through four pillars</h2>
           <p>Through secondary research, we dug into what actually drives someone to open their 
             wallet for a cause. Four factors kept surfacing:</p>
-    
-          <img src="khan/khan4.png">
+          <div class="box-row two" >
+            <div class="box" style="background: #C14E0F;">
+              <img src="khan/transparency.png">
+              <h2>Transparency</h2>
+              <p>Where exactly does the money go?</p>
+            </div>
+            <div class="box" style="background: #C14E0F;">
+              <img src="khan/happy.png">
+
+              <h2>Emotional Connection</h2>
+              <p>Do donors feel a connection to the cause? Is it reinforced?</p>
+            </div>
+            <div class="box" style="background: #C14E0F;">
+              <img src="khan/target.png">
+
+              <h2>Visible Impact </h2>
+              <p>What does their donation amount do?</p>
+            </div>
+            <div class="box" style="background: #C14E0F;">
+              <img src="khan/barrier.png">
+
+              <h2>Low Barrier of Entry</h2>
+              <p>Are they pressured to give more than they want?</p>
+            </div>
+      </div>
           <p>These four pillars guided our next steps as we explored ways to design a more
             engaging and transparent donation experience for Khan Academy.</p>
         </div>
       </section>
+<section id="process">
+  <div class="header-with-line"><p><strong>04 Process</strong></p></div>
+  <div class="case-content">
+    <p>We explored different ideation directions, and any idea that didn't map to the previous four pillars was cut, converging on our final iterations.</p>
 
-      <section id="process">
-        <div class="header-with-line"><p><strong>04 Process</strong></p></div>
-        <div class="case-content">          
-          <p>We explored different ideation directions, and any idea that didn't map to the previous four pillars were cut, converging on our final iterations .</p>
-          <div class="case-container">
-              <div class="case-col-text">
-                <h2>Here are some of the iterations I went through designing the amount and frequency step, which is
-                  the very first real decision a donor makes on the page.</h2>
-                <p>Ultimately, I chose to prioritize the smallest possible ask with the clearest possible 
-                  impact. <br><br>I finalized on one-time default donations paired with amounts tied to real outcomes, even knowing Khan 
-                  Academy loses some of the predictability recurring donations provide.</p>
-              </div>
-              <div class="case-col-image">
-                <img src="khan/iteration1.png">
-                <div class="case-caption"><STRONG>V1:</STRONG>Recurring kept as default, with "cancel anytime,
-                   no commitment" reassurance copy added. 
-                   <br>Softens the ask, but doesn't remove the barrier.</div>
-                <img src="khan/iteration2.png">
-                <div class="case-caption"><STRONG>V2:</STRONG>Blank "Enter amount" field & one-time donations pre-selected
-                   as default. 
-                   <br>Flexible + lower barrier, but forces donors to decide with no clear outcome shown.</div>
-                <img src="khan/iteration3.png">
-                <div class="case-caption"><strong>V3:</strong>One-time donations selected as default along with preset amounts,
-                   each paired with an outcome. 
-                  <br>By having your donation amount tied to an outcome, donors are more certain in their impact.</div>
-              </div>
-              
-            </div>
+    <div class="case-container web">
+      <div class="case-col-text">
+        <h2>V1: Recurring donations kept as default.</h2>
+        <h3>Added "cancel anytime, no commitment" reassurance copy.</h3>
+        <p>Softens the ask, but doesn't remove the barrier.</p>
+      </div>
+      <div class="case-col-image">
+        <img src="khan/iteration1.png">
+      </div>
+    </div>
+
+    <div class="case-container web">
+      <div class="case-col-text">
+        <h2>V2: Blank "Enter amount" field with one-time pre-selected.</h2>
+        <p>Flexible and lower barrier, but forces donors to decide with no clear outcome shown.</p>
+      </div>
+      <div class="case-col-image">
+        <img src="khan/iteration2.png">
+      </div>
+      
+    </div>
+<h2>Ultimately, I chose to prioritize the smallest possible ask with the clearest possible impact.</h2>
+          <p>I finalized on one-time default donations paired with amounts tied to real outcomes, even knowing Khan Academy loses some of the predictability recurring donations provide.</p>
           
-        </div>
+    <div class="case-container web">
+      <div class="case-col-text">
+        <h2>V3 (Final): One-time default with preset amounts, each paired with an outcome.</h2>
+        <p>Tying each donation amount to an outcome makes donors more certain of their impact.
+          <br><br>Ultimately, I chose to prioritize the smallest possible ask with the clearest possible impact, even knowing Khan Academy loses some of the predictability recurring donations provide.</p>
+      </div>
+      <div class="case-col-image">
+        <img src="khan/iteration3.png">
+      </div>
+    </div>
+    
+  </div>
+</section>
       </section>
 
       <section id="solution">
         <div class="header-with-line"><p><strong>05 Solution</strong></p></div>
-        <div class="case-content">
-            <div class="case-container">
-              <div class="case-col-text">
-                <h2>Default to one-time donations, not recurring</h2>
-                <p>Recurring was the default. That's a big ask before someone's even given once. <br><br>
-                  I flipped it: one-time first, with donation amounts tied to real impact, so 
-                  donors could see exactly what their gift meant and did.</p>
-              </div>
-              <div class="case-col-image">
-                <img src="khan/before1.png">
-                <div class="case-caption"><strong>Before:</strong>Recurring by default</div>
-                <img src="khan/after1.gif">
-                <div class="case-caption"><strong>After:</strong>One-time by default, tied to impact</div>
-              </div>
+        <div class="case-content">                           
+          
+          <div class="case-container web">            
+            <div class="case-col-image">
+              <img src="khan/before1.png">
+              <div class="case-caption"><p><strong>Before: </strong>Recurring by default</p></div>
             </div>
-
-            <div class="case-container">
-              <div class="case-col-image">
-                <img src="khan/before2.png">
-                <div class="case-caption"><strong>Before:</strong>Thank you diluted by the immediate receipt</div>
-                <img src="khan/thumbnail.gif">
-                <div class="case-caption"><strong>After:</strong>Thank you gets its own moment</div>
-              </div>
-              <div class="case-col-text">
-                <h2>Leading with gratitude, not a receipt</h2>
-                <p>Donors used to land on a cold confirmation number the second they gave: now, we gave gratitude 
-                  its own moment. <br><br>The confetti animation further makes the impact feel real and enhances the 
-                  donor’s feeling of accomplishment. The receipt is still there, just no longer sharing the 
-                  spotlight.</p>
-              </div>
+            <div class="case-col-text">
+              <h2>Default to one-time donations, not recurring</h2>
+              <p>Recurring was the default. That's a big ask before someone's even given once. <br><br>
+                I flipped it: one-time first, with donation amounts tied to real impact, so 
+                donors could see exactly what their gift meant and did.</p>
+            </div>            
+          </div>
+          <div class="case-caption"><p><strong>After: </strong>One-time by default, tied to impact</p></div>
+          <img src="khan/after1.gif">
+          
+          <div class="case-container web">
+            <div class="case-col-image">
+              <img src="khan/before2.png">
+              <div class="case-caption"><p><strong>Before: </strong>Thank you diluted by the immediate receipt</p></div>
             </div>
-
-            <div class="case-container">
-              <div class="case-col-text">
-                <h2>The Learners Fund, reimagined</h2>
-                <p>The Learner's Fund is Khan Academy's annual donor community. It was originally linked on the donation page, 
-                  competing with a donor's first decision.                   
-                  <br><br>I moved it after the thank you and added suggested amounts, so nothing competes with that first ask. 
-                  However, this means donors who already want to give annually take one extra step to find it. This was a tradeoff I decided to make, as this 
-                  case study was focused on donors who arrive still deciding.</p>
-              </div>
-              <div class="case-col-image">
-                <img src="khan/before3.png">
-                <div class="case-caption"><strong>Before:</strong>Learner's Fund competes with the default donation</div>
-                <img src="khan/after3.gif">
-                <div class="case-caption"><strong>After:</strong>Learner's Fund offered after the thank you, one ask at a time</div>
-              </div>
+            <div class="case-col-text">
+              <h2>Leading with gratitude, not a receipt</h2>
+              <p>Donors used to land on a cold confirmation number the second they gave: now, we gave gratitude
+                its own moment. <br><br>The confetti animation further makes the impact feel real and enhances the
+                donor’s feeling of accomplishment. The receipt is still there, just no longer sharing the
+                spotlight.</p>
             </div>
+          </div>
 
-  
+          <div class="case-caption"><p><strong>After: </strong>Thank you gets its own moment</p></div>
+          <img src="khan/thumbnail.gif">
+
+          <div class="case-container web">
+            <div class="case-col-text">
+              <h2>The Learners Fund, reimagined</h2>
+              <p>The Learner's Fund is Khan Academy's annual donor community. It was originally linked on the donation page,
+                competing with a donor's first decision.
+                <br><br>I moved it after the thank you and added suggested amounts, so nothing competes with that first ask.
+                However, this means donors who already want to give annually take one extra step to find it. This was a tradeoff I decided to make, as this
+                case study was focused on donors who arrive still deciding.</p>
+            </div>
+            <div class="case-col-image">
+              <img src="khan/before3.png">
+              <div class="case-caption"><p><strong>Before: </strong>Learner's Fund competes with the default donation</p></div>
+            </div>
+          </div>
+
+          <div class="case-caption"><p><strong>After: </strong>Learner's Fund offered after the thank you, one ask at a time</p></div>
+          <img src="khan/after3.gif">
+
+
         </div>
         
       </section>
@@ -243,7 +286,7 @@
             </div>
             <div class="next-project-info">
               <div class="next-project-label">Next Project</div>
-              <h1>bridged — Designing for Cross-Generational Understanding ↗</h1>
+              <h1>bridged — Connecting generations through guided storytelling ↗</h1>
             </div>
           </a>
 
