@@ -923,6 +923,56 @@ body, a, button, .navbar, .navbar * {
   .about-row.reverse .about-text-column {
     order: -1;
   }
+}.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background-color: var(--bg);
+  font-family: "Space Grotesk", Arial, Helvetica, sans-serif;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.loader img {
+  width: 35vw;
+  min-width: 180px;
+  max-width: 480px;
+  max-height: 55vh;
+  height: auto;
+  object-fit: contain;
+}
+
+.loader p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+.playground-grid:has(.col) {
+  display: flex;
+  align-items: flex-start;
 }
 .playground-hero {
   display: block;
