@@ -1,6 +1,62 @@
 // if (window.location.pathname.endsWith('.html')) {
 //   window.location.href = window.location.pathname.replace('.html', '');
 // }
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('grid');
+  if (!grid) { console.error('Missing id="grid" on .playground-grid'); return; }
+
+  const items = [...grid.querySelectorAll('.playground-item')];
+  if (!items.length) console.error('No .playground-item wrappers found');
+
+  let activeFilter = 'all';
+
+  const columnCount = () =>
+    window.innerWidth < 600 ? 2 : window.innerWidth < 1000 ? 3 : 5;
+
+  function layout() {
+    const n = columnCount();
+    grid.innerHTML = '';
+    const cols = Array.from({ length: n }, () => {
+      const c = document.createElement('div');
+      c.className = 'col';
+      grid.appendChild(c);
+      return c;
+    });
+
+    items
+      .filter(el => {
+        const cats = (el.dataset.category || '').split(' ');
+        return activeFilter === 'all' || cats.includes(activeFilter);
+      })
+      .forEach(el => {
+        const shortest = cols.reduce((a, b) =>
+          a.offsetHeight <= b.offsetHeight ? a : b);
+        shortest.appendChild(el);
+      });
+  }
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelector('.chip.active')?.classList.remove('active');
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      layout();
+    });
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 150);
+  });
+
+  Promise.all(
+    items.map(el => {
+      const img = el.querySelector('img');
+      return img ? img.decode().catch(() => {}) : Promise.resolve();
+    })
+  ).then(layout);
+});
 (function initDottedGridBackground() {
   try {
     function mountGrid() {
