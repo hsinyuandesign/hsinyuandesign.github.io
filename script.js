@@ -140,12 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeTimer = setTimeout(layout, 150);
   });
 
-  Promise.all(
-    items.map(el => {
-      const img = el.querySelector('img');
-      return img ? img.decode().catch(() => {}) : Promise.resolve();
-    })
-  ).then(layout);
+  layout();
+  PlaygroundLoader.hide();
 });
 (function initDottedGridBackground() {
   try {
@@ -473,7 +469,7 @@ let rotation = 0;
 let spinning = false;
 
 function spinVinyl() {
-  if (spinning) {
+  if (spinning && vinyl) {
     rotation += 1.5;
     vinyl.style.transform = `rotate(${rotation}deg)`;
   }
@@ -529,8 +525,8 @@ const observer2 = new IntersectionObserver((entries) => {
     const index = trackedSections.indexOf(entry.target);
     if (index === -1) return;
 
-    nowPlaying.textContent = titleFor(entry.target);
-    needle.style.transform = `rotate(${-25 + index * 8}deg)`;
+    if (nowPlaying) nowPlaying.textContent = titleFor(entry.target);
+    if (needle) needle.style.transform = `rotate(${-25 + index * 8}deg)`;
   });
 }, {
   root: null,
@@ -544,7 +540,7 @@ window.addEventListener("load", () => {
   const needle = document.querySelector(".needle-img");
 
   setTimeout(() => {
-    needle.classList.add("engaged");
+    needle?.classList.add("engaged");
   }, 400);
 });
 
@@ -562,28 +558,28 @@ window.addEventListener("scroll", () => {
 
   const angle = startAngle + (endAngle - startAngle) * progress;
 
-  needleImg.style.transform = `rotate(${angle}deg)`;
+  if (needleImg) needleImg.style.transform = `rotate(${angle}deg)`;
 
 });
 
-document.getElementById('sidebarToggle').addEventListener('click', () => {
+document.getElementById('sidebarToggle')?.addEventListener('click', () => {
   document.getElementById('sidebar').classList.toggle('collapsed');
 });
 
-document.querySelector('.record-player').addEventListener('click', () => {
+document.querySelector('.record-player')?.addEventListener('click', () => {
   document.getElementById('sidebar').classList.remove('collapsed');
 });
 
-document.querySelector('.record-player').addEventListener('mouseenter', () => {
+document.querySelector('.record-player')?.addEventListener('mouseenter', () => {
   if (document.getElementById('sidebar').classList.contains('collapsed')) {
     cursor.classList.add('cursor-hover');
   }
 });
 
-document.querySelector('.record-player').addEventListener('mouseleave', () => {
+document.querySelector('.record-player')?.addEventListener('mouseleave', () => {
   cursor.classList.remove('cursor-hover');
 });
-document.querySelector('.record-player').addEventListener('click', () => {
+document.querySelector('.record-player')?.addEventListener('click', () => {
   document.getElementById('sidebar').classList.remove('collapsed');
   cursor.classList.remove('cursor-hover'); 
 });
