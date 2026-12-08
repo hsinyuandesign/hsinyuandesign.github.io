@@ -6,173 +6,184 @@
   <title>Hsin-Yuan Lu Portfolio</title>
   <link rel="icon" type="image/png" href="images/logo.png">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="stylesheet" href="styles.css" />
- <div class="loader" id="loader" role="status" aria-live="polite">
+</head>
+<body>
+  <script src="load.js"></script>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
     <img src="images/hero.gif" alt="Loading animation" />
     <p>Loading...thanks for being patient!</p>
   </div>
-</head>
-<body>
- 
-<div class="custom-cursor"></div>
+  <script src="load.js"></script>
+
+  <div class="custom-cursor"></div>
 
   <header class="navbar">
-  <div class="nav-container">
-    <a href="index.html" class="logo">
-      <img src="images/logo_white.png" />
-    </a>
-    
-    <nav class="nav-links">
-      <a href="/#work">Work</a>
-      <a href="about.html">About</a>
-      <a href="playground.html">Playground</a>
-      <a href="https://drive.google.com/file/d/1t1C0RsQ1QKuubL-XZBui4DP-oAMyCK_6/view?usp=sharing" target="_blank">Resume ↗</a>
-</nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo_white.png" />
+      </a>
+      <nav class="nav-links">
+        <a href="/#work">Work</a>
+        <a href="about.html">About</a>
+        <a href="playground.html">Playground</a>
+        <a href="https://drive.google.com/file/d/1t1C0RsQ1QKuubL-XZBui4DP-oAMyCK_6/view?usp=sharing" target="_blank">Resume ↗</a>
+      </nav>
+    </div>
   </header>
+
   <img src="playground/playground.png" class="playground-hero">
 
   <div class="filters">
-  <button class="chip active" data-filter="all">All</button>
-  <button class="chip" data-filter="illustration">Illustration</button>
-  <button class="chip" data-filter="posts">Posts</button>
-  <button class="chip" data-filter="graphics">Graphics</button>
-  <button class="chip" data-filter="apparel">Apparel</button>
-  <button class="chip" data-filter="stickers">Stickers</button>
-</div>
-<div class="playground-grid" id="grid">
-  <div class="playground-item" data-category="illustration">
-    <img src="playground/spring.PNG" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="illustration">
-    <img src="playground/nov_window.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics">
-    <img src="playground/culturewars.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="illustration">
-    <img src="playground/winter_zine2.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics">
-    <img src="playground/lunar.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="posts">
-    <img src="playground/cses2.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics">
-    <img src="playground/lh1.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics">
-    <a href="https://drive.google.com/file/d/1dazVxV1omts7GUPF8A8hjfgEnMsDugGp/view?usp=sharing" target="_blank">
-      <img src="playground/peak_cover.png" class="playground-img">
-    </a>
-    <img src="playground/clickme.png" class="sticker" draggable="false">
-  </div>
-  <div class="playground-item" data-category="stickers">
-    <img src="playground/pantry.png" class="playground-img">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="illustration">Illustration</button>
+    <button class="chip" data-filter="posts">Posts</button>
+    <button class="chip" data-filter="graphics">Graphics</button>
+    <button class="chip" data-filter="apparel">Apparel</button>
+    <button class="chip" data-filter="stickers">Stickers</button>
   </div>
 
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/cafe1.jpg" class="playground-img">
+  <div class="playground-grid" id="grid">
+    <div class="playground-item" data-category="illustration">
+      <img src="playground/spring.PNG" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="illustration">
+      <img src="playground/nov_window.png" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/culturewars.png" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="illustration">
+      <img src="playground/winter_zine2.png" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/lunar.png" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="posts">
+      <img src="playground/cses2.png" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/lh1.png" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <a href="https://drive.google.com/file/d/1dazVxV1omts7GUPF8A8hjfgEnMsDugGp/view?usp=sharing" target="_blank">
+        <img src="playground/peak_cover.png" class="playground-img">
+      </a>
+      <img src="playground/clickme.png" class="sticker" draggable="false">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/pantry.png" class="playground-img">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/cafe1.jpg" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/cat.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="apparel">
+      <img src="playground/hoodie.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/mug.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="posts">
+      <img src="playground/cses1.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/nintendo.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/snowglobe.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/peak_promo.jpg" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="apparel">
+      <img src="playground/lajollacap1.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/dou_logo.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="apparel">
+      <img src="playground/sweatpants.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/why.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/cafe2.jpg" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/lockin.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/fruits.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/dou_promo.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/toasted.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/one_earth.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="posts">
+      <img src="playground/cses3.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/fluffy_wizard.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/drum.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="posts">
+      <img src="playground/dou_launch.jpg" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="illustration">
+      <img src="playground/snowman.jpg" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/dou_stickers.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/food.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="illustration">
+      <img src="playground/duck_boots.PNG" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="apparel">
+      <img src="playground/cap2.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="illustration">
+      <img src="playground/house.jpg" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="graphics">
+      <img src="playground/lh2.png" class="playground-img" loading="lazy">
+    </div>
+    <div class="playground-item" data-category="stickers">
+      <img src="playground/eggs.png" class="playground-img" loading="lazy">
+    </div>
   </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/cat.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="apparel" loading="lazy">
-    <img src="playground/hoodie.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/mug.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="posts" loading="lazy">
-    <img src="playground/cses1.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/nintendo.png" class="playground-img" loading="lazy">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/snowglobe.png" class="playground-img" loading="lazy">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/peak_promo.jpg" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="apparel" loading="lazy">
-    <img src="playground/lajollacap1.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/dou_logo.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="apparel" loading="lazy">
-    <img src="playground/sweatpants.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/why.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/cafe2.jpg" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/lockin.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/fruits.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/dou_promo.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/toasted.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/one_earth.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="posts" loading="lazy">
-    <img src="playground/cses3.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/fluffy_wizard.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/drum.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="posts" loading="lazy">
-    <img src="playground/dou_launch.jpg" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="illustration" loading="lazy">
-    <img src="playground/snowman.jpg" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/dou_stickers.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/food.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="illustration" loading="lazy">
-    <img src="playground/duck_boots.PNG" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="apparel" loading="lazy">
-    <img src="playground/cap2.png" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="illustration" loading="lazy">
-    <img src="playground/house.jpg" class="playground-img">
-  </div>
-  <div class="playground-item" data-category="graphics" loading="lazy">
-    <img src="playground/lh2.png" class="playground-img">
-  </div>
-  
-  <div class="playground-item" data-category="stickers" loading="lazy">
-    <img src="playground/eggs.png" class="playground-img">
-  </div>
-</div>
 
-<script src="script.js"></script>
+  <footer class="site-footer">
+    <div class="logo">
+      <img src="images/logo.png">
+    </div>
+    <p class="footer-text">Perpetual work in progress. Please let me know if you catch a bug!
+      <br>
+      Reach out to me at hsl033@ucsd.edu or <a href="https://www.linkedin.com/in/hsinyuanl/" target="_blank">LinkedIn</a>!
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
-<footer class="site-footer">
-  <div class="logo">
-     <img src="images/logo.png" >
-  </div>
-  <p class="footer-text">Perpetual work in progress. Please let me know if you catch a bug!
-    <br>
-    Reach out to me at hsl033@ucsd.edu or <a href="https://www.linkedin.com/in/hsinyuanl/" target="_blank">LinkedIn</a>!
-  </p>
-</footer>
 </html>
