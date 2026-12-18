@@ -450,6 +450,9 @@ body, a, button, .navbar, .navbar * {
   display: block;
 }
 
+.case-content h3 {
+  font-size: 1.3rem
+}
 
 .callout {
   background: var(--accent-blue);
