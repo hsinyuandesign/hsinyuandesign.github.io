@@ -1,5 +1,5 @@
 :root {
-  --bg: #252525;
+  --bg: #0b0b0b;
   --surface: #f9f9f9;
   --text: #ffffff;
   --text-muted: #d9d6d6;
@@ -246,7 +246,6 @@ body, a, button, .navbar, .navbar * {
   .hero-section {
     flex-direction: column;
     gap: 40px;           
-    text-align: center;
     padding: 0 20px;
   }
 }
@@ -287,9 +286,8 @@ body, a, button, .navbar, .navbar * {
 
 .greeting {
   font-size: 3.5rem;
-  font-family: "Space Grotesk", Arial, sans-serif;
   flex: 1;
-  color: var(--main-color);
+  color: var(---color);
   line-height: 1.15;   
   margin: 0 0 12px; 
 }
@@ -312,7 +310,7 @@ body, a, button, .navbar, .navbar * {
 
 .hero-text {
   flex: 0 0 auto;
-  width: 26rem;
+  width: 28rem;
   animation: fadeUp 0.8s ease-out forwards;
   
 }
@@ -823,11 +821,6 @@ body, a, button, .navbar, .navbar * {
   color: var(--accent-orange);
 }
 
-.about-section h1 {
-  font-family: "Space Grotesk", Arial, sans-serif;
-}
-
-
 .about-section h2 {
   font-size: 1.3rem;
 }
@@ -955,7 +948,6 @@ body, a, button, .navbar, .navbar * {
   justify-content: center;
   gap: 14px;
   background-color: var(--bg);
-  font-family: "Space Grotesk", Arial, Helvetica, sans-serif;
   opacity: 1;
   visibility: visible;
   transition: opacity 0.25s ease, visibility 0.25s ease;
