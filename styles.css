@@ -11,6 +11,11 @@
     --radius-sm: 6px; 
   --radius-md: 12px;  
   --radius-lg: 20px;
+  --page-pad: 40px;
+}
+
+@media (max-width: 600px) {
+  :root { --page-pad: 20px; }
 }
 
 body {
@@ -97,35 +102,34 @@ section {
 body, a, button, .navbar, .navbar * {
   cursor: none !important;
 }
-
 .custom-cursor {
   position: fixed;
-  width: 25px;
-  height: 25px;
-  background: var(--accent-orange);
-  border-radius: 50%;
+  width: 64px;
+  height: 64px;
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);   
   z-index: 9999;
   left: -100px;
   top: -100px;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.custom-cursor canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .custom-cursor.cursor-hover {
-  background-color: var(--accent-blue);
-  width: 25px;
-  height: 25px;
+  width: 88px;                 
+  height: 88px;
 }
 
 .custom-cursor.cursor-click {
   transform: translate(-50%, -50%) scale(0.8);
 }
-
 .whole {
-  padding-top: 80px;
-  padding-left: 20px;
-  padding-right: 20px;
-  padding-bottom: 20px;
+  padding: 80px var(--page-pad) 20px;
   margin: 0 auto;
   max-width: var(--content-width);
   box-sizing: border-box;
@@ -228,27 +232,11 @@ body, a, button, .navbar, .navbar * {
   border-radius: 12px;
 }
 
-@media (max-width: 900px) {
-  .hero-right {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 540px;
-    margin: 0 auto;
-  }
-}
-
 .project-grid-container {
   opacity: 0;
   animation: fadeUp 0.8s ease-out 0.9s forwards;
 }
 
-@media (max-width: 900px) {
-  .hero-section {
-    flex-direction: column;
-    gap: 40px;           
-    padding: 0 20px;
-  }
-}
 
 @media (max-width: 900px) {
   .intro-text {
@@ -286,10 +274,32 @@ body, a, button, .navbar, .navbar * {
 
 .greeting {
   font-size: 3.5rem;
+  font-family: "PP Neue Montreal", Arial, sans-serif;
   flex: 1;
   color: var(---color);
   line-height: 1.15;   
   margin: 0 0 12px; 
+}
+
+.hero-text {
+  flex: 0 0 auto;
+  width: 28rem;
+  max-width: 100%;      
+  animation: fadeUp 0.8s ease-out forwards;
+}
+.hero-text h1,
+.hero-text h2,
+.hero-text h3 {
+  margin: 0 0 16px;
+}
+.hero-text h3:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .greeting {
+    font-size: 3rem;   
+  }
 }
 
 .hero-block {
@@ -302,17 +312,10 @@ body, a, button, .navbar, .navbar * {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;              
-  padding: 60px;    
+  gap: 40px;
+  padding: 60px;
   box-sizing: border-box;
   width: 100%;
-}
-
-.hero-text {
-  flex: 0 0 auto;
-  width: 28rem;
-  animation: fadeUp 0.8s ease-out forwards;
-  
 }
 
 .emphasis {
@@ -350,7 +353,8 @@ body, a, button, .navbar, .navbar * {
 .nav-container {
   width: 100%;
   max-width: var(--content-width);
-  padding: 0 40px;
+  
+  padding: 0 var(--page-pad);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -373,6 +377,27 @@ body, a, button, .navbar, .navbar * {
   border: none;
   cursor: pointer;
   padding: 0;
+}
+
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 50px 0 20px; 
+  }
+
+  .hero-text {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-right {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
 }
 
 .logo img {
@@ -938,7 +963,18 @@ body, a, button, .navbar, .navbar * {
   .about-row.reverse .about-text-column {
     order: -1;
   }
-}.loader {
+}
+
+@media (max-width: 1000px) {
+  .about-pair {
+    max-width: 320px;         
+    padding: 0 12px;        
+    box-sizing: border-box;
+  }
+
+}
+
+.loader {
   position: fixed;
   inset: 0;
   z-index: 2147483647;
