@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hsin-Yuan Lu Portfolio</title>
+  <title>Redesigning Khan Academy’s Donation Flow for Transparency</title>
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -18,8 +18,8 @@
     </a>
     <nav class="nav-links">
       <a href="/#work">Work</a>
+      <a href="play.html">Play</a>
       <a href="about.html">About</a>
-      <a href="playground.html">Playground</a>
       <a href="https://drive.google.com/file/d/1t1C0RsQ1QKuubL-XZBui4DP-oAMyCK_6/view?usp=sharing" target="_blank">Resume ↗</a>
     </nav>
   </div>
@@ -65,30 +65,24 @@
       <img src="khan/khan_vinyl.png" class="vinyl" alt="vinyl record">
       <img src="images/needle.png" class="needle-img" alt="needle">
     </div>
-    <div class="now-playing">
-      <br>
-      <p class="np-label">Now Playing</p>
-      <p id="nowPlayingTrack">Overview</p>
-    </div>
   </div>
-  
   <div class="sidebar-menu">
     <h4>Track List</h4>
     <nav class="sticky-nav">
       <ul>
         <li><a href="#overview" class="nav-link">01 Overview</a></li>
-        <li><a href="#problem" class="nav-link">02 Problem</a></li>
-        <li><a href="#research" class="nav-link">03 Research</a></li>
-        <li><a href="#process" class="nav-link">04 Process</a></li>
-        <li><a href="#solution" class="nav-link">05 Solution</a></li>
-        <li><a href="#reflection" class="nav-link">06 Reflection</a></li>
+        <li><a href="#problem" class="nav-link">02 Identifying Donor Friction</a></li>
+        <li><a href="#research" class="nav-link">03 Building a Trust Framework</a></li>
+        <li><a href="#process" class="nav-link">04 Iterating on the First Ask</a></li>
+        <li><a href="#solution" class="nav-link">05 The Solution</a></li>
+        <li><a href="#reflection" class="nav-link">06 Takeaways</a></li>
       </ul>
     </nav>
   </div>
 </aside>
     <div class="content-area">
       <section id="problem">
-        <div class="header-with-line"><p><strong>02 Problem</strong></p></div>
+        <div class="header-with-line"><p><strong>02 Identifying Donor Friction</strong></p></div>
         <div class="case-content">
           <p>When we first encountered Khan Academy’s donation flow, two assumptions kept coming up: </p>
           <img src="khan/khan2.png">
@@ -128,7 +122,7 @@
       </section>
 
       <section id="research">
-        <div class="header-with-line"><p><strong>03 Research</strong></p></div>
+        <div class="header-with-line"><p><strong>03 Building a Trust Framework</strong></p></div>
         <div class="case-content">
           <h2>Designing trust through four pillars</h2>
           <p>Through secondary research, I dug into what actually drives someone to open their 
@@ -163,7 +157,7 @@
         </div>
       </section>
 <section id="process">
-  <div class="header-with-line"><p><strong>04 Process</strong></p></div>
+  <div class="header-with-line"><p><strong>04 Iterating on the First Ask</strong></p></div>
   <div class="case-content">
     <p>We explored different ideation directions, and cut any idea that didn't map to the previous four pillars, converging on our final iterations.</p>
 
@@ -204,7 +198,7 @@
   </div>
 </section>
       <section id="solution">
-        <div class="header-with-line"><p><strong>05 Solution</strong></p></div>
+        <div class="header-with-line"><p><strong>05 The Solution</strong></p></div>
         <div class="case-content">                           
           
           <div class="case-container web">            
@@ -263,7 +257,7 @@
       </section>
 
       <section id="reflection">
-        <div class="header-with-line"><p><strong>06 Reflection</strong></p></div>
+        <div class="header-with-line"><p><strong>06 Takeaways</strong></p></div>
         <div class="case-content">
           <h2>🪙 Generosity is a UX problem before it’s a money problem.</h2>
           <p>
@@ -287,7 +281,7 @@
             </div>
             <div class="next-project-info">
               <div class="next-project-label">Next Project</div>
-              <h1>bridged — Connecting generations through guided storytelling ↗</h1>
+              <h1>bridged: Connecting generations through guided storytelling ↗</h1>
             </div>
           </a>
 
@@ -301,15 +295,32 @@
 </div>
 
 <script src="script.js"></script>
-
 <footer class="site-footer">
-  <div class="logo">
-    <img src="images/logo.png">
+  <canvas id="constellation" aria-label="Interactive constellation"></canvas>
+
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-clock">San Diego <span id="footerTime">00:00:00</span></div>
+      <p class="footer-text">Stay curious & always follow your North Star. <br>✦ Let’s build something meaningful together.</p>
+      
+      <p class="footer-text">Fueled by lots and lots of Taco Bell 🌮</p>
+      <p class="footer-text">P.S. Click to draw your own constellation!</p>
+
+      <button id="constellationReset" type="button">Reset constellation</button>
+    </div>
+
+    <nav class="footer-col">
+      <h4>Come say hi!!</h4>
+      <a href="mailto:hsl033@ucsd.edu" class="copy-email" data-email="hsl033@ucsd.edu">
+        <span class="copy-label">
+          <span class="l-email">Email</span>
+          <span class="l-copied">Copied!</span>
+        </span>
+      </a>
+      <a href="https://www.linkedin.com/in/hsinyuanl/" target="_blank">LinkedIn</a>
+      <a href="https://twitter.com/ilovetac0bell" target="_blank">Twitter</a>
+    </nav>
   </div>
-  <p class="footer-text">Perpetual work in progress. Please let me know if you catch a bug!
-    <br>
-    Reach out to me at  hsl033@ucsd.edu or <a href="https://www.linkedin.com/in/hsinyuanl/" target="_blank">LinkedIn</a>!
-  </p>
 </footer>
 </body>
 </html>

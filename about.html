@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hsin-Yuan Lu Portfolio</title>
+  <title>About Hsin-Yuan :)</title>
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -15,8 +15,8 @@
       </a>
       <nav class="nav-links">
         <a href="/#work">Work</a>
+        <a href="play.html">Play</a>
         <a href="about.html">About</a>
-        <a href="playground.html">Playground</a>
         <a href="https://drive.google.com/file/d/1t1C0RsQ1QKuubL-XZBui4DP-oAMyCK_6/view?usp=sharing" target="_blank">Resume ↗</a>
       </nav>
     </div>
@@ -25,56 +25,74 @@
   <div class="custom-cursor"></div>
 
   <div class="whole">
-    <section class="about-section">
-      <div class="about-row">
-        <div class="about-text-column">
-          <h1>👋 Nice to meet you, <Br>  I'm Hsin-Yuan!</h1>
-          <h2>🪟 Design to me is about seeing the world through someone else's eyes.</h2>
-          <h2>👀 As a designer, I strive to turn empathy into meaningful experiences that resonate with others, and make everyday moments a little bit more thoughtful.</h2>
-        </div>
+   <section class="about-section">
+  <div class="about-row">
+    <div class="about-text-column">
+      <h1>It's nice to meet you, <Br>  I'm Hsin-Yuan!</h1>
+      <p>In past lives, I was an artist, a developer, and an entrepreneur. These roles
+         have taught me many different things, but above all: <strong>the 
+         ability to think for others. </strong>That’s why I’m drawn to design.<br>
+      <p>As a product designer, I strive to turn empathy into meaningful experiences that resonate with others, and make everyday moments a little bit more thoughtful.</p>
+    </div>
+    <div class="about-images">
+      <img src="about/centralpark.jpg" class="about-img"/>
+      <div class="about-caption"><p>Me in Central Park!</p></div>
+      <img src="about/alishan.jpg" class="about-img"/>
+      <div class="about-caption"><p>Alishan, Chiayi (my hometown!)</p></div>
 
-        <div class="about-pair pair-stack">
-          <img src="about/sunset.jpg" class="about-img p-sunset" alt="" />
-          <img src="about/hp.PNG" class="about-img p-hp" alt="" />
-          
-        </div>
-      </div>
-
-      <div class="about-row reverse">
-        <div class="about-pair pair-side">
-          <img src="about/photobooth.PNG" class="about-img p-booth" alt="Photobooth" />
-          <img src="about/minion.JPG" class="about-img p-minion" alt="Me with a Minion" />
-          
-        </div>
-
-        <div class="about-text-column">
-          <h2>When I'm not designing, you can catch me drawing stickers for my business
-            <a href="https://instagram.com/dousquaredco" target="_blank">@dousquaredco ↗</a>, browsing through record stores, or
-            scrapbooking memories from my travels.</h2>
-
-          <div class="loves">
-            <h2>Other things I looooove!</h2>
-            <ul>
-              <li><strong>🍌 Minions.</strong> (see left image.) I won a banner design competition for Minion Rush and won a costume for <a href="https://despicableme.fandom.com/wiki/Fluffycorn_Carl" target="_blank">Fluffycorn Carl ↗</a> (my greatest achievement)</li>
-              <li><strong>🌮 Taco Bell</strong> (self explanatory)</li>
-              <li>🕹️ Playing <strong>Super Mario Bros.</strong> on my hand-me-down Nintendo DSLite</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-    </section>
+    </div>
   </div>
 
-  <footer class="site-footer">
-    <div class="logo">
-      <img src="images/logo.png" alt="" />
+  <div class="about-row">
+    <div class="about-text-column">
+      <h2>When I'm not designing, you can catch me drawing stickers for my business
+        <a href="https://instagram.com/dousquaredco" target="_blank">@dousquaredco ↗</a>, browsing through record stores, or
+        scrapbooking memories from my travels.</h2>
+
+        <h2>Other things I looooove!</h2>
+        <p><strong>✦ 🍌 Minions.</strong> I won a banner design competition for Minion Rush and won a costume for <a href="https://despicableme.fandom.com/wiki/Fluffycorn_Carl" target="_blank">Fluffycorn Carl ↗</a> (my greatest achievement)</p>
+        <p><strong>✦ 🌮 Taco Bell</strong> (self explanatory)</p>
+        <p>✦ 🕹️ Playing <strong>Super Mario Bros.</strong> on my hand-me-down Nintendo DSi</p>
+        
     </div>
-    <p class="footer-text">Perpetual work in progress. Please let me know if you catch a bug!
-      <br>
-      Reach out to me at hsl033@ucsd.edu or <a href="https://www.linkedin.com/in/hsinyuanl/" target="_blank">LinkedIn</a>!
-    </p>
-  </footer>
+    <div class="about-images">
+      <div>
+      <img src="about/minion.JPG" class="about-img"/>
+      <div class="about-caption"><p>Bob & I in Universal Studios Japan!</p></div>
+      </div>
+      <img src="about/mario.jpg" class="about-img"/>
+      <div class="about-caption"><p>Playing with the Mario face filters on my DSi 🥸</p></div>
+    </div>
+  </div>
+</section>
+  </div>
+<footer class="site-footer">
+  <canvas id="constellation" aria-label="Interactive constellation"></canvas>
+
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-clock">San Diego <span id="footerTime">00:00:00</span></div>
+      <p class="footer-text">Stay curious & always follow your North Star. <br>✦ Let’s build something meaningful together.</p>
+      
+      <p class="footer-text">Fueled by lots and lots of Taco Bell 🌮</p>
+      <p class="footer-text">P.S. Click to draw your own constellation!</p>
+
+      <button id="constellationReset" type="button">Reset constellation</button>
+    </div>
+
+    <nav class="footer-col">
+      <h4>Come say hi!!</h4>
+      <a href="mailto:hsl033@ucsd.edu" class="copy-email" data-email="hsl033@ucsd.edu">
+        <span class="copy-label">
+          <span class="l-email">Email</span>
+          <span class="l-copied">Copied!</span>
+        </span>
+      </a>
+      <a href="https://www.linkedin.com/in/hsinyuanl/" target="_blank">LinkedIn</a>
+      <a href="https://twitter.com/ilovetac0bell" target="_blank">Twitter</a>
+    </nav>
+  </div>
+</footer>
 
   <script src="script.js"></script>
 </body>
