@@ -1039,17 +1039,6 @@ body, a, button,  .navbar, .navbar * {
   animation-delay: 0.2s;
 }
 
-.about-images {
-  column-count: 2;
-  column-gap: 16px;
-  width: 100%;
-}
-
-.about-item {
-  margin: 0 0 16px;
-  break-inside: avoid;
-}
-
 .about-img {
   display: block;
   width: 100%;
@@ -1058,9 +1047,23 @@ body, a, button,  .navbar, .navbar * {
   break-inside: avoid;
   border-radius: 4px;
 }
+.about-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+}
+
+.about-item {
+  margin: 0;
+}
 
 .about-item .about-img {
-  margin-bottom: 6px;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 6px;
 }
 
 .about-caption {
@@ -1088,6 +1091,7 @@ body, a, button,  .navbar, .navbar * {
   .about-images {
     column-count: 2;
     column-gap: 12px;
+    gap: 12px;
   }
 
   .about-item {
