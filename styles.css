@@ -553,22 +553,16 @@ body, a, button,  .navbar, .navbar * {
   border-color: var(--accent-orange);
   color: var(--accent-orange);
 }
-
 @media (max-width: 700px) {
   .site-footer {
-    min-height: 460px;
-    padding: 2.5rem 0 2rem;
+    min-height: 0;
+    padding: 2.5rem 0 200px;
   }
 
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 32px;
     padding: 0 var(--page-pad);
-  }
-
-  #constellation {
-    top: 220px;
-    height: calc(100% - 220px);
   }
 
   .copy-email::after {
@@ -1015,6 +1009,7 @@ body, a, button,  .navbar, .navbar * {
 
 .about-text-column h1 {
   margin: 0 0 8px;
+  font-size: 1.6rem
 }
 
 .about-text-column p {
