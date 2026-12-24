@@ -2,8 +2,8 @@
   const el = document.querySelector('.custom-cursor');
   if (!el) return;
   const LENS = [1, 0.3, 0.65, 0.3, 1.2, 0.3, 0.65, 0.3];
-  const RES = 128;              
-  const SIZE = 28;                
+  const RES = 128;
+  const SIZE = 28;
 
   const c = document.createElement('canvas');
   c.width = RES;
@@ -11,7 +11,7 @@
   el.appendChild(c);
 
   const ctx = c.getContext('2d');
-  ctx.translate(RES / 2, RES / 2); 
+  ctx.translate(RES / 2, RES / 2);
 
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, SIZE * 0.45);
   g.addColorStop(0, 'rgba(255,255,255,0.9)');
@@ -55,7 +55,7 @@
   document.body.prepend(canvas);
 
   const ctx = canvas.getContext('2d');
-  let w = 0, h = 0, dpr = 1; rightEdge = 0;
+  let w = 0, h = 0, dpr = 1;
   let small = [], big = [];
 
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -164,12 +164,13 @@
   requestAnimationFrame(frame);
   window.addEventListener('resize', build, { passive: true });
 })();
+
 (function initSparkleTrail() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const COLORS = ['#ffffff'];
-  const SPAWN_DISTANCE = 22;   
+  const SPAWN_DISTANCE = 22;
   const MAX_STARS = 60;
 
   const canvas = document.createElement('canvas');
@@ -186,51 +187,47 @@
 
   const ctx = canvas.getContext('2d');
   let dpr = 1, w = 0, h = 0;
+
   function resize() {
-  const rect = canvas.getBoundingClientRect();
-  const inner = document.querySelector('.footer-inner');
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  w = rect.width;
-  h = rect.height;
-  rightEdge = inner
-    ? inner.getBoundingClientRect().right - rect.left - parseFloat(getComputedStyle(inner).paddingRight)
-    : w - 50;
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
   function drawSparkle(x, y, size, rotation) {
-  const lens = [1, 0.3, 0.65, 0.3, 1.2, 0.3, 0.65, 0.3];
+    const lens = [1, 0.3, 0.65, 0.3, 1.2, 0.3, 0.65, 0.3];
 
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
 
-  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.35);
-  g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(0, 0, size * 0.35, 0, Math.PI * 2);
-  ctx.fill();
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.35);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, size * 0.35, 0, Math.PI * 2);
+    ctx.fill();
 
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 4;
-    const o = lens[i] * size;
-    ctx.lineTo(Math.cos(a) * o, Math.sin(a) * o);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 4;
+      const o = lens[i] * size;
+      ctx.lineTo(Math.cos(a) * o, Math.sin(a) * o);
 
-    const a2 = a + Math.PI / 8;             
-    ctx.lineTo(Math.cos(a2) * size * 0.07, Math.sin(a2) * size * 0.07);
+      const a2 = a + Math.PI / 8;
+      ctx.lineTo(Math.cos(a2) * size * 0.07, Math.sin(a2) * size * 0.07);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
 
   const stars = [];
   const head = { x: -100, y: -100, tx: -100, ty: -100, alpha: 0, active: false };
@@ -251,12 +248,12 @@
     if (travelled >= SPAWN_DISTANCE) {
       travelled = 0;
       stars.push({
-        x: e.clientX + (Math.random() - 0.5) * 24,  
+        x: e.clientX + (Math.random() - 0.5) * 24,
         y: e.clientY + (Math.random() - 0.5) * 24,
         vx: (Math.random() - 0.5) * 0.3,
         vy: (Math.random() - 0.5) * 0.3,
         size: Math.random() * 6 + 4,
-        rot: Math.random() * Math.PI,              
+        rot: Math.random() * Math.PI,
         spin: (Math.random() - 0.5) * 0.03,
         life: 1,
         decay: Math.random() * 0.01 + 0.012,
@@ -289,135 +286,23 @@
   requestAnimationFrame(loop);
 })();
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
+  const cursor = document.querySelector('.custom-cursor');
+  if (!cursor) return;
 
-  const cursor = document.querySelector(".custom-cursor");
-
-  document.addEventListener("mousemove", (e) => {
-    cursor.style.left = e.clientX + "px";
-    cursor.style.top = e.clientY + "px";
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
   });
 
-  const hoverTargets = document.querySelectorAll("a, button"); 
-
-  hoverTargets.forEach(el => {
-    el.addEventListener("mouseenter", () => {
-      cursor.classList.add("cursor-hover");
-    });
-
-    el.addEventListener("mouseleave", () => {
-      cursor.classList.remove("cursor-hover");
-    });
+  document.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
   });
 
-  document.addEventListener("mousedown", () => {
-    cursor.classList.add("cursor-click");
-  });
-
-  document.addEventListener("mouseup", () => {
-    cursor.classList.remove("cursor-click");
-  });
-
+  document.addEventListener('mousedown', () => cursor.classList.add('cursor-click'));
+  document.addEventListener('mouseup', () => cursor.classList.remove('cursor-click'));
 });
-
-
-const stickers = document.querySelectorAll(".sticker");
-const cursor = document.querySelector(".custom-cursor");
-
-let activeSticker = null;
-let mouseOffsetX = 0;
-let mouseOffsetY = 0;
-let startX = 0;
-let startY = 0;
-
-document.addEventListener("mousemove", (e) => {
-  cursor.style.left = e.clientX + "px";
-  cursor.style.top = e.clientY + "px";
-});
-
-const getCoords = (e) => {
-  return e.touches ? e.touches[0] : e;
-};
-
-const dragStart = (e, sticker) => {
-  if (e.type === "mousedown" && e.button !== 0) return;
-  
-  activeSticker = sticker;
-  const coords = getCoords(e);
-  const rect = sticker.getBoundingClientRect();
-
-  mouseOffsetX = coords.clientX - rect.left;
-  mouseOffsetY = coords.clientY - rect.top;
-  startX = coords.clientX;
-  startY = coords.clientY;
-
-  sticker.style.position = "fixed";
-  sticker.style.left = rect.left + "px";
-  sticker.style.top = rect.top + "px";
-  sticker.style.zIndex = "5000";
-
-  cursor.classList.add("cursor-hover");
-  if (e.cancelable) e.preventDefault();
-};
-
-const dragMove = (e) => {
-  if (!activeSticker) return;
-  const coords = getCoords(e);
-
-  let newTop = coords.clientY - mouseOffsetY;
-  let newLeft = coords.clientX - mouseOffsetX;
-
-  if (newTop < 120) newTop = 120;
-
-  activeSticker.style.top = newTop + "px";
-  activeSticker.style.left = newLeft + "px";
-  
-  if (e.cancelable) e.preventDefault();
-};
-
-const dragEnd = (e) => {
-  if (!activeSticker) return;
-
-  const coords = e.changedTouches ? e.changedTouches[0] : e;
-
-  const finalLeft = coords.clientX - mouseOffsetX + window.scrollX;
-  const finalTop = coords.clientY - mouseOffsetY + window.scrollY;
-
-  activeSticker.style.position = "absolute";
-  document.body.appendChild(activeSticker); 
-  
-  activeSticker.style.left = finalLeft + "px";
-  activeSticker.style.top = Math.max(finalTop, 120 + window.scrollY) + "px";
-  activeSticker.style.margin = "0";
-  activeSticker.style.zIndex = "100";
-
-  const moveDist = Math.sqrt(Math.pow(coords.clientX - startX, 2) + Math.pow(coords.clientY - startY, 2));
-  if (moveDist < 5) {
-    activeSticker.style.pointerEvents = "none";
-    const elementBelow = document.elementFromPoint(coords.clientX, coords.clientY);
-    if (elementBelow) {
-      const clickable = elementBelow.closest('a') || elementBelow.closest('.playground-img');
-      if (clickable) clickable.click();
-    }
-    activeSticker.style.pointerEvents = "auto";
-  }
-
-  activeSticker = null;
-  cursor.classList.remove("cursor-hover");
-};
-
-stickers.forEach(sticker => {
-  sticker.style.transform = 'rotate(-5deg)';
-  sticker.addEventListener("mousedown", (e) => dragStart(e, sticker));
-  sticker.addEventListener("touchstart", (e) => dragStart(e, sticker), { passive: false });
-});
-
-document.addEventListener("mousemove", dragMove);
-document.addEventListener("touchmove", dragMove, { passive: false });
-
-document.addEventListener("mouseup", dragEnd);
-document.addEventListener("touchend", dragEnd);
-
 
 const PlaygroundLoader = (() => {
   const MIN_VISIBLE_MS = 500;
@@ -430,7 +315,7 @@ const PlaygroundLoader = (() => {
   let isReleased = false;
 
   function getLoader() {
-    return document.getElementById("loader");
+    return document.getElementById('loader');
   }
 
   function show(messageText) {
@@ -438,7 +323,7 @@ const PlaygroundLoader = (() => {
     if (!el) return;
 
     if (messageText) {
-      const p = el.querySelector("p");
+      const p = el.querySelector('p');
       if (p) p.textContent = messageText;
     }
 
@@ -447,7 +332,7 @@ const PlaygroundLoader = (() => {
     isReleased = false;
     isVisible = true;
     shownAt = Date.now();
-    el.classList.remove("hidden");
+    el.classList.remove('hidden');
 
     safetyTimer = setTimeout(() => {
       finish(true);
@@ -456,7 +341,7 @@ const PlaygroundLoader = (() => {
 
   function markLayoutReady() {
     isReleased = true;
-    if (document.readyState === "complete") {
+    if (document.readyState === 'complete') {
       finish(false);
     }
   }
@@ -472,21 +357,21 @@ const PlaygroundLoader = (() => {
     hideTimer = setTimeout(() => {
       const target = getLoader();
       if (target) {
-        target.classList.add("hidden");
+        target.classList.add('hidden');
       }
       isVisible = false;
     }, remaining);
   }
 
-  if (document.readyState !== "complete") {
+  if (document.readyState !== 'complete') {
     show();
   }
 
   window.addEventListener(
-    "load",
+    'load',
     () => {
       requestAnimationFrame(() => {
-        if (isReleased || !document.getElementById("grid")) {
+        if (isReleased || !document.getElementById('grid')) {
           finish(false);
         }
       });
@@ -495,12 +380,12 @@ const PlaygroundLoader = (() => {
   );
 
   setTimeout(() => {
-    if (document.readyState === "complete") {
+    if (document.readyState === 'complete') {
       finish(false);
     }
   }, 1500);
 
-  window.addEventListener("pageshow", (event) => {
+  window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       finish(true);
     }
@@ -508,19 +393,19 @@ const PlaygroundLoader = (() => {
 
   return { show, hide: finish, markLayoutReady };
 })();
+
 document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('grid');
-  if (!grid) { console.error('Missing id="grid" on .playground-grid'); return; }
+  if (!grid) return;
 
   const items = [...grid.querySelectorAll('.playground-item')];
-  if (!items.length) console.error('No .playground-item wrappers found');
 
   let activeFilter = 'all';
 
   const columnCount = () =>
     window.innerWidth < 600 ? 2 : window.innerWidth < 1000 ? 3 : 5;
 
-  function layout() {
+  function layout(animate = true) {
     const n = columnCount();
     grid.innerHTML = '';
     const cols = Array.from({ length: n }, () => {
@@ -535,32 +420,39 @@ document.addEventListener('DOMContentLoaded', () => {
         const cats = (el.dataset.category || '').split(' ');
         return activeFilter === 'all' || cats.includes(activeFilter);
       })
-      .forEach(el => {
+      .forEach((el, i) => {
         const shortest = cols.reduce((a, b) =>
           a.offsetHeight <= b.offsetHeight ? a : b);
         shortest.appendChild(el);
+
+        el.classList.remove('enter');
+        if (animate) {
+          el.style.setProperty('--i', Math.min(i, 12));
+          void el.offsetWidth;
+          el.classList.add('enter');
+        }
       });
   }
 
   document.querySelectorAll('.chip').forEach(chip => {
     chip.addEventListener('click', () => {
+      if (chip.classList.contains('active')) return;
       document.querySelector('.chip.active')?.classList.remove('active');
       chip.classList.add('active');
       activeFilter = chip.dataset.filter;
-      layout();
+      layout(true);
     });
   });
 
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(layout, 150);
+    resizeTimer = setTimeout(() => layout(false), 150);
   });
 
-  layout();
+  layout(true);
   PlaygroundLoader.hide();
 });
-
 const vinyl = document.querySelector('.vinyl');
 const needleImg = document.querySelector('.needle-img');
 const sidebar = document.getElementById('sidebar');
@@ -786,32 +678,36 @@ recordPlayer?.addEventListener('mouseleave', () => {
     let links = [];
     let last = null;
     let w = 0, h = 0, dpr = 1;
+    let rightEdge = 0;
     let pointer = { x: -999, y: -999 };
     let hovered = null;
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
+      const inner = document.querySelector('.footer-inner');
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = rect.width;
       h = rect.height;
+      rightEdge = inner
+        ? inner.getBoundingClientRect().right - rect.left - parseFloat(getComputedStyle(inner).paddingRight)
+        : w - 50;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    
-function pos(s) {
-  if (s !== polaris && !dipper.includes(s)) return { x: s.x * w, y: s.y * h };
-  const small = w < 800;
-  const boxH = small ? 130 : BOX_H;
-  const boxW = small ? Math.min(260, w - 40) : BOX_W;
-  const top = small ? h - boxH - 30 : 48;
-  const right = small ? w - 20 : (rightEdge || w - 40);
-  return {
-    x: right - boxW + ((s.x - 0.48) / 0.44) * boxW,
-    y: top + ((s.y - 0.12) / 0.74) * boxH
-  };
-}
+    function pos(s) {
+      if (s !== polaris && !dipper.includes(s)) return { x: s.x * w, y: s.y * h };
+      const small = w < 800;
+      const boxH = small ? 130 : BOX_H;
+      const boxW = small ? Math.min(260, w - 40) : BOX_W;
+      const top = small ? h - boxH - 30 : 48;
+      const right = small ? w - 20 : (rightEdge || w - 40);
+      return {
+        x: right - boxW + ((s.x - 0.48) / 0.44) * boxW,
+        y: top + ((s.y - 0.12) / 0.74) * boxH
+      };
+    }
 
     function drawStar(x, y, size, alpha, rgb, lens = LENS) {
       ctx.save();
@@ -898,19 +794,18 @@ function pos(s) {
       const pulse = reduceMotion ? 0.9 : 0.75 + 0.25 * Math.sin(t * 1.1);
       const hotP = hovered === polaris;
       drawStar(pp.x, pp.y, polaris.size * 0.8 * (0.9 + 0.1 * pulse) * (hotP ? 1.25 : 1), hotP ? 1 : pulse, hotP ? ORANGE : WHITE);
+
       ctx.save();
       ctx.globalAlpha = 0.6;
       ctx.fillStyle = '#fff';
       ctx.font = '500 11px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-
       if ('letterSpacing' in ctx) {
         ctx.letterSpacing = '0.01em';
       }
-
-ctx.fillText('POLARIS', pp.x - 16, pp.y + 4);
-ctx.restore();
+      ctx.fillText('POLARIS', pp.x - 16, pp.y + 4);
+      ctx.restore();
 
       if (last && pointer.x > -900) {
         const lp = pos(last);
@@ -1027,6 +922,7 @@ ctx.restore();
     mount();
   }
 })();
+
 (function initSidebarStop() {
   function mount() {
     const sidebar = document.getElementById('sidebar');
@@ -1052,10 +948,10 @@ ctx.restore();
       else sidebar.style.bottom = '';
     }
 
-   const io = new IntersectionObserver(
-  ([entry]) => setStuck(entry.isIntersecting),
-  { rootMargin: '0px 0px ' + (GAP - BASE) + 'px 0px' }
-);
+    const io = new IntersectionObserver(
+      ([entry]) => setStuck(entry.isIntersecting),
+      { rootMargin: '0px 0px ' + (GAP - BASE) + 'px 0px' }
+    );
     io.observe(footer);
 
     function refresh() {
