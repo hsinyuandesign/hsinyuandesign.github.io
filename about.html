@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Hsin-Yuan :)</title>
   <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preload" href="fonts/PPNeueMontreal-Book.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="fonts/PPNeueMontreal-Medium.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="fonts/PPNeueMontreal-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="fonts/IBMPlexMono.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" href="images/hero.gif" as="image">
+<noscript><style>.loader { display: none; }</style></noscript>
 </head>
 <body>
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <img src="images/hero.gif"/>
+    <p>Loading...thanks for being patient!</p>
+  </div>
+
+  <div class="custom-cursor"></div>
   <header class="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo">
@@ -21,9 +33,6 @@
       </nav>
     </div>
   </header>
-
-  <div class="custom-cursor"></div>
-
   <div class="whole">
    <section class="about-section">
   <div class="about-row">

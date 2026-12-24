@@ -1,3 +1,75 @@
+const PageLoader = (() => {
+  let seen = false;
+  try { seen = sessionStorage.getItem('loaded') === '1'; } catch {}
+
+  const MIN_MS = seen ? 0 : 500;
+  const MAX_MS = 5000;
+  const t0 = Date.now();
+  const FONTS = [
+    '400 1rem "PP Neue Montreal"',
+    '530 1rem "PP Neue Montreal"',
+    '700 1rem "PP Neue Montreal"',
+    '400 1rem "IBM Plex Mono"',
+    '600 1rem "IBM Plex Mono"'
+  ];
+
+  let done = false;
+  let hideTimer;
+  let readyPromise;
+
+  const getLoader = () => document.getElementById('loader');
+
+  function fontsReady() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all(FONTS.map(f => document.fonts.load(f).catch(() => {})))
+      .then(() => document.fonts.ready);
+  }
+
+  function loadImage(img) {
+    img.loading = 'eager';
+    const decode = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+    if (img.complete) return img.naturalWidth ? decode() : Promise.resolve();
+    return new Promise(resolve => {
+      img.addEventListener('load', () => decode().then(resolve), { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    });
+  }
+
+  function imagesReady() {
+    const imgs = [...document.images].filter(img => !img.closest('.loader'));
+    return Promise.all(imgs.map(loadImage));
+  }
+
+  function ready() {
+    if (!readyPromise) {
+      readyPromise = Promise.race([
+        Promise.all([fontsReady(), imagesReady()]),
+        new Promise(resolve => setTimeout(resolve, MAX_MS))
+      ]);
+    }
+    return readyPromise;
+  }
+
+  function hide() {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('loaded', '1'); } catch {}
+    const wait = Math.max(0, MIN_MS - (Date.now() - t0));
+    hideTimer = setTimeout(() => getLoader()?.classList.add('hidden'), wait);
+  }
+
+  if (!document.getElementById('grid')) ready().then(hide);
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      clearTimeout(hideTimer);
+      getLoader()?.classList.add('hidden');
+    }
+  });
+
+  return { ready, hide };
+})();
+
 (function initStarCursor() {
   const el = document.querySelector('.custom-cursor');
   if (!el) return;
@@ -304,103 +376,15 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('mouseup', () => cursor.classList.remove('cursor-click'));
 });
 
-const PlaygroundLoader = (() => {
-  const MIN_VISIBLE_MS = 500;
-  const MAX_VISIBLE_MS = 12000;
 
-  let shownAt = 0;
-  let hideTimer = null;
-  let safetyTimer = null;
-  let isVisible = false;
-  let isReleased = false;
-
-  function getLoader() {
-    return document.getElementById('loader');
-  }
-
-  function show(messageText) {
-    const el = getLoader();
-    if (!el) return;
-
-    if (messageText) {
-      const p = el.querySelector('p');
-      if (p) p.textContent = messageText;
-    }
-
-    clearTimeout(hideTimer);
-    clearTimeout(safetyTimer);
-    isReleased = false;
-    isVisible = true;
-    shownAt = Date.now();
-    el.classList.remove('hidden');
-
-    safetyTimer = setTimeout(() => {
-      finish(true);
-    }, MAX_VISIBLE_MS);
-  }
-
-  function markLayoutReady() {
-    isReleased = true;
-    if (document.readyState === 'complete') {
-      finish(false);
-    }
-  }
-
-  function finish(force = false) {
-    const el = getLoader();
-    if (!el || !isVisible) return;
-
-    clearTimeout(hideTimer);
-    clearTimeout(safetyTimer);
-
-    const remaining = force ? 0 : Math.max(0, MIN_VISIBLE_MS - (Date.now() - shownAt));
-    hideTimer = setTimeout(() => {
-      const target = getLoader();
-      if (target) {
-        target.classList.add('hidden');
-      }
-      isVisible = false;
-    }, remaining);
-  }
-
-  if (document.readyState !== 'complete') {
-    show();
-  }
-
-  window.addEventListener(
-    'load',
-    () => {
-      requestAnimationFrame(() => {
-        if (isReleased || !document.getElementById('grid')) {
-          finish(false);
-        }
-      });
-    },
-    { once: true }
-  );
-
-  setTimeout(() => {
-    if (document.readyState === 'complete') {
-      finish(false);
-    }
-  }, 1500);
-
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-      finish(true);
-    }
-  });
-
-  return { show, hide: finish, markLayoutReady };
-})();
-
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.getElementById('grid');
   if (!grid) return;
 
   const items = [...grid.querySelectorAll('.playground-item')];
 
   let activeFilter = 'all';
+  let ready = false;
 
   const columnCount = () =>
     window.innerWidth < 600 ? 2 : window.innerWidth < 1000 ? 3 : 5;
@@ -436,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.chip').forEach(chip => {
     chip.addEventListener('click', () => {
-      if (chip.classList.contains('active')) return;
+      if (!ready || chip.classList.contains('active')) return;
       document.querySelector('.chip.active')?.classList.remove('active');
       chip.classList.add('active');
       activeFilter = chip.dataset.filter;
@@ -446,13 +430,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let resizeTimer;
   window.addEventListener('resize', () => {
+    if (!ready) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => layout(false), 150);
   });
 
+  await PageLoader.ready();
+  ready = true;
   layout(true);
-  PlaygroundLoader.hide();
+  PageLoader.hide();
 });
+
 const vinyl = document.querySelector('.vinyl');
 const needleImg = document.querySelector('.needle-img');
 const sidebar = document.getElementById('sidebar');

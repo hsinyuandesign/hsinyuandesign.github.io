@@ -1139,6 +1139,11 @@ body, a, button,  .navbar, .navbar * {
   pointer-events: none;
 }
 
+body:has(.loader:not(.hidden)) * {
+  animation-play-state: paused !important;
+  overflow: hidden
+}
+
 .playground {
   display: flex;
   align-items: flex-start;
